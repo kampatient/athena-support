@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHENA Privacy Policy</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #1d1d1f;
+      background-color: #fbfbfd;
+    }
+    h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.4rem; font-weight: 600; margin-top: 2rem; border-bottom: 1px solid #d2d2d7; padding-bottom: 0.3rem; }
+    p, li { font-size: 1rem; color: #333336; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; background: #0071e3; color: #fff; font-size: 0.8rem; font-weight: 600; }
+    .meta { color: #86868b; font-size: 0.9rem; margin-bottom: 2rem; }
+    code { background: #f2f2f7; padding: 2px 5px; border-radius: 4px; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <span class="badge">Apple App Store Privacy Disclosure</span>
+  <h1>ATHENA Privacy Policy</h1>
+  <div class="meta">Effective Date: November 26, 2026 | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
+
+  <h2>1. Zero Developer Telemetry &amp; On-Device Data Custody</h2>
+  <p>ATHENA is engineered as a local-first document analysis, comparison, and cryptographic evidence application for macOS. ATHENA Intelligence Systems operates no customer telemetry servers, advertising SDKs, or cloud document storage.</p>
+  <ul>
+    <li><strong>No First-Party Data Collection or Tracking:</strong> ATHENA does not collect, track, log, or transmit analytics, crash reports, advertising identifiers, diagnostic pings, or usage telemetry to any developer-operated or third-party analytics server (<code>NSPrivacyTracking = false</code>).</li>
+    <li><strong>Sandboxed Local Storage:</strong> Imported PDFs, Office documents, extracted page segments, private memory notes, durable job checkpoints, and sealed evidence capsules remain exclusively on your Mac inside your sandboxed application container (<code>~/Library/Containers/com.athena.native.app/Data/Library/Application Support/ATHENA</code>) and user-selected file locations you explicitly authorize through macOS file dialogs.</li>
+    <li><strong>On-Device Cryptography &amp; Keychain Custody:</strong> Private vault records and cognitive memory entries are encrypted locally using <code>AES-256-GCM</code>; user-exported encrypted backup archives use <code>ChaCha20-Poly1305</code>; tamper-evident artifact receipts use local <code>Ed25519</code> signatures and <code>SHA-256</code> / <code>SHA-512</code> / <code>HMAC</code> / <code>HKDF</code> digests. Encryption keys and optional user-supplied API credentials are stored locally in your macOS Keychain (<code>kSecClassGenericPassword</code>, <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>).</li>
+  </ul>
+
+  <h2>2. Network Connections &amp; Application-Level Firewall</h2>
+  <p>Core document ingestion, multi-format comparison, contract audit checks, and portable capsule sealing run locally on your Mac without requiring an internet connection. Specific network connections occur only in the scenarios disclosed below:</p>
+  <ul>
+    <li><strong>Localhost Runtime Discovery (Loopback Only):</strong> To detect optional local AI runtimes running on your own Mac (such as Ollama, LM Studio, or vLLM), ATHENA probes local loopback ports on <code>127.0.0.1</code> (ports <code>11434</code>, <code>1234</code>, <code>8000</code>, and <code>8080</code>). Loopback traffic never leaves your computer or crosses an external network interface.</li>
+    <li><strong>Apple StoreKit 2 Entitlement Verification:</strong> ATHENA uses Apple's native StoreKit 2 framework to display localized pricing and verify or restore the optional one-time Lifetime Professional in-app purchase (<code>com.athena.athenaNative.lifetime</code>). Payment processing and Apple ID verification are handled directly by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>; ATHENA never receives your billing address or payment card details.</li>
+    <li><strong>Strict Local-Only Mode (Application Firewall):</strong> When enabled in <strong>Settings &gt; Privacy</strong>, ATHENA blocks non-loopback external HTTP/HTTPS requests from its AI model router and online research connectors. (This setting governs ATHENA's own outbound application requests and does not modify macOS system-wide firewall rules or Apple operating-system StoreKit daemons.)</li>
+    <li><strong>Optional Bring-Your-Own-Key (BYOK) Cloud AI Providers:</strong> Only if you explicitly configure your own API key or endpoint (Google Gemini <code>generativelanguage.googleapis.com</code>, OpenRouter <code>openrouter.ai</code>, or a custom OpenAI-compatible HTTPS endpoint), prompts you submit to that provider are transmitted directly over TLS from your Mac to your chosen endpoint under that provider's privacy terms. Private memory records protected by ATHENA's on-device memory firewall are excluded unless explicitly submitted by you.</li>
+    <li><strong>Optional User-Initiated Research, Model Downloads &amp; Exports:</strong> Public scholarly and reference connectors (<code>arXiv</code>, <code>PubMed</code>, <code>Crossref</code>, <code>Wikipedia</code>, <code>Open-Meteo</code>, <code>GitHub API</code>), optional local-model catalog downloads (<code>Hugging Face</code>), and optional user-authenticated document export (<code>Google Docs API</code>) execute only when you explicitly invoke them.</li>
+  </ul>
+
+  <h2>3. Apple Required-Reason APIs Disclosure</h2>
+  <p>In compliance with Apple's Privacy Manifest specification (<code>PrivacyInfo.xcprivacy</code>), ATHENA accesses only local system APIs necessary to operate the app on your Mac:</p>
+  <ul>
+    <li><strong>File Timestamps (<code>C617.1</code>):</strong> Reads timestamps of files inside the app container or user-selected documents to display modification metadata and maintain durable job checkpoints.</li>
+    <li><strong>System Boot Time (<code>35F9.1</code>):</strong> Measures monotonic elapsed execution durations for local task diagnostics without leaving the device.</li>
+    <li><strong>Disk Space (<code>E174.1</code>):</strong> Checks available local volume capacity before staging large document imports, local model weights, or evidence archives.</li>
+    <li><strong>UserDefaults (<code>CA92.1</code>):</strong> Stores local user interface preferences and privacy toggles strictly inside the app container.</li>
+  </ul>
+
+  <h2>4. Spotlight &amp; Audio/Camera Permissions</h2>
+  <ul>
+    <li><strong>Spotlight Indexing (Opt-In Only):</strong> Indexing notes into macOS CoreSpotlight is <strong>disabled by default</strong>. Enabling it requires explicit opt-in under <strong>Settings &gt; Privacy</strong>, and turning it off immediately purges ATHENA items from the local Spotlight index.</li>
+    <li><strong>No Microphone, Camera, or Read Aloud Access:</strong> This macOS 1.0 release requests neither microphone nor camera entitlements, and excludes microphone recording and Read Aloud voice synthesis.</li>
+  </ul>
+
+  <h2>5. Data Retention, Portability &amp; One-Click Deletion</h2>
+  <ul>
+    <li><strong>Full Data Ownership &amp; Export:</strong> You retain 100% ownership of your files and generated workbooks. Workspace artifacts can be exported at any time to open formats (HTML, JSON, Markdown, CSV, or ZIP evidence capsules).</li>
+    <li><strong>Complete Local Erasure:</strong> You can permanently erase local workspace databases and reset Keychain-backed private memory keys under <strong>Settings &gt; Data / Advanced &gt; Delete All Local Workspace Data</strong>, or by removing the application container on your Mac.</li>
+  </ul>
+
+  <h2>6. Contact &amp; Privacy Inquiries</h2>
+  <p>For questions regarding this Privacy Policy or ATHENA's security architecture, please visit <a href="https://github.com/kampatient/ATHENA">https://github.com/kampatient/ATHENA</a> or file a privacy inquiry via <a href="https://github.com/kampatient/ATHENA/issues">https://github.com/kampatient/ATHENA/issues</a>.</p>
+</body>
+</html>
+
