@@ -25,14 +25,14 @@
 <body>
   <span class="badge">Apple App Store Privacy Disclosure</span>
   <h1>ATHENA Privacy Policy</h1>
-  <div class="meta">Effective Date: November 26, 2026 | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
+  <div class="meta">Effective Date: November 26, 2026 | Last Updated: December 4, 2026 | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
 
   <h2>1. Zero Developer Telemetry &amp; On-Device Data Custody</h2>
   <p>ATHENA is engineered as a local-first document analysis, comparison, and cryptographic evidence application for macOS. ATHENA Intelligence Systems operates no customer telemetry servers, advertising SDKs, or cloud document storage.</p>
   <ul>
     <li><strong>No First-Party Data Collection or Tracking:</strong> ATHENA does not collect, track, log, or transmit analytics, crash reports, advertising identifiers, diagnostic pings, or usage telemetry to any developer-operated or third-party analytics server (<code>NSPrivacyTracking = false</code>).</li>
     <li><strong>Sandboxed Local Storage:</strong> Imported PDFs, Office documents, extracted page segments, private memory notes, durable job checkpoints, and sealed evidence capsules remain exclusively on your Mac inside your sandboxed application container (<code>~/Library/Containers/com.athena.native.app/Data/Library/Application Support/ATHENA</code>) and user-selected file locations you explicitly authorize through macOS file dialogs.</li>
-    <li><strong>On-Device Cryptography &amp; Keychain Custody:</strong> Private vault records and cognitive memory entries are encrypted locally using <code>AES-256-GCM</code>; user-exported encrypted backup archives use <code>ChaCha20-Poly1305</code>; tamper-evident artifact receipts use local <code>Ed25519</code> signatures and <code>SHA-256</code> / <code>SHA-512</code> / <code>HMAC</code> / <code>HKDF</code> digests. Encryption keys and optional user-supplied API credentials are stored locally in your macOS Keychain (<code>kSecClassGenericPassword</code>, <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>).</li>
+    <li><strong>On-Device Cryptography &amp; Local Key Custody:</strong> Private vault records and cognitive memory entries are encrypted locally using <code>AES-256-GCM</code>; user-exported encrypted backup archives use <code>ChaCha20-Poly1305</code>; tamper-evident artifact receipts use local <code>Ed25519</code> signatures and <code>SHA-256</code> / <code>SHA-512</code> / <code>HMAC</code> / <code>HKDF</code> digests. The Evidence Vault's root key is stored in a local file with owner-only file permissions inside the application's local storage. Supported signing keys, private-memory keys and optional provider credentials use macOS Keychain services. Protect access to your macOS account and retain a verified backup when moving or recovering your vault. These protections do not promise protection against an attacker who controls your account or Mac.</li>
   </ul>
 
   <h2>2. Network Connections &amp; Application-Level Firewall</h2>
@@ -70,4 +70,3 @@
   <p>For questions regarding this Privacy Policy or ATHENA's security architecture, please visit <a href="https://github.com/kampatient/ATHENA">https://github.com/kampatient/ATHENA</a> or file a privacy inquiry via <a href="https://github.com/kampatient/ATHENA/issues">https://github.com/kampatient/ATHENA/issues</a>.</p>
 </body>
 </html>
-
