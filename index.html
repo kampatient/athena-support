@@ -5,6 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ATHENA for macOS | Private Document &amp; Contract Verification Vault</title>
   <meta name="description" content="Local-first document comparison, verbatim page citations, and portable Ed25519-signed evidence dossiers for Apple Silicon Macs. Free 2-file core workspace, 7-day free trial then US$89.99/yr, or US$249.99 Lifetime. Available in 174 markets including all 27 EU countries." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ATHENA: Digital Evidence Vault",
+    "operatingSystem": "macOS 14.0+ (Apple Silicon)",
+    "applicationCategory": "BusinessApplication",
+    "downloadUrl": "https://apps.apple.com/app/id6830319936",
+    "url": "https://kampatient.github.io/athena-support/",
+    "offers": [
+      { "@type": "Offer", "name": "Core Edition (Free 2-File Compare)", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "ATHENA Professional Annual (7-Day Free Trial)", "price": "89.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "ATHENA Lifetime Professional (One-Time)", "price": "249.99", "priceCurrency": "USD" }
+    ],
+    "description": "Native ~10 MB Apple Silicon macOS application for 100% offline contract, Word, PDF, and Excel comparison with verbatim page citations, European VAT/IBAN checks, and portable Ed25519-signed audit dossiers."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is ATHENA: Digital Evidence Vault for macOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ATHENA is a ~10 MB native Apple Silicon macOS (14+) application that compares contracts, amendments, invoices, and spreadsheets (PDF, DOCX, XLSX, CSV, RTF, TXT) 100% offline with verbatim page citations, European/global financial checks, and portable Ed25519-signed audit dossiers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ATHENA upload my confidential contracts or invoices to the cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All core document comparison, Apple Vision OCR, numeric/IBAN/VAT verification, and Ed25519 dossier signing run strictly offline inside the Mac App Sandbox with zero telemetry and no account required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does ATHENA cost on the Mac App Store?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Two-file local document comparison and the local evidence vault are permanently free. Optional Professional plans via Apple StoreKit 2 include Annual Professional ($89.99/yr US base with a 7-day free trial in 1.0.1+) and Lifetime Professional ($249.99 one-time buyout with no subscription)."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -242,6 +292,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Capabilities</a>
         <a href="#pricing">Pricing</a>
+        <a href="#guides">Guides &amp; FAQ</a>
         <a href="./support.html">Support</a>
         <a href="./privacy.html">Privacy</a>
         <a href="./TERMS.html">Terms &amp; EULA</a>
@@ -346,9 +397,32 @@
       </div>
     </section>
 
-    <section class="band">
+    <section id="guides" class="band">
       <div class="container">
-        <div class="disclosure">
+        <h2>Practical Offline Guides, Benchmarks &amp; FAQ</h2>
+        <p class="section-intro">
+          In-depth walkthroughs, side-by-side macOS tool comparisons, synthetic test PDFs, and our standalone offline Ed25519 dossier verifier.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3><a href="./guides/compare-pdf-contracts-offline-mac.html">How to Compare Two PDF Contracts Offline on Mac</a></h3>
+            <p>Catch single-word liability flips, payment-term shifts, and stealth redlines on Apple Silicon without cloud uploads.</p>
+          </div>
+          <div class="card">
+            <h3><a href="./guides/draftable-adobe-acrobat-offline-mac-alternative.html">Offline Mac Alternative to Draftable &amp; Adobe Acrobat Compare</a></h3>
+            <p>Honest 2027 comparison of native macOS privacy, financial checks, signed audit trails, and one-time vs. subscription pricing.</p>
+          </div>
+          <div class="card">
+            <h3><a href="./guides/verify-european-eur-vat-iban-invoices-mac.html">Verify European EUR Decimals, VAT &amp; SEPA IBANs Offline</a></h3>
+            <p>Prevent 1,000x decimal errors, mixed-currency totals, ambiguous DD/MM dates, and invalid IBANs across 27 EU countries.</p>
+          </div>
+          <div class="card">
+            <h3><a href="./guides/verify-ed25519-signed-audit-dossiers-offline.html">Verify Offline Ed25519-Signed Audit Dossiers</a></h3>
+            <p>Inspect exported HTML reports and verify SHA-256 + RFC 8032 Ed25519 signatures independently using <a href="./verifier/verify_dossier.py">verify_dossier.py</a>.</p>
+          </div>
+        </div>
+        <div class="disclosure" style="margin-top:24px;">
+          <strong>Quick FAQ:</strong> ATHENA requires an Apple Silicon Mac (M1 or later) running macOS 14+ with an English UI, works across 174 App Store markets, and verifies European and multilingual files completely offline. Core two-file comparison is permanently free with zero account registration. Download our synthetic trap-contract pair (<a href="./sample-contracts/Northwind_MSA_v1_Clean.pdf">v1 Clean</a> &amp; <a href="./sample-contracts/Northwind_MSA_v2_Traps.pdf">v2 Traps</a>) to test ATHENA on your Mac in 30 seconds.<br /><br />
           <strong>Verification Scope Notice:</strong> ATHENA provides deterministic text, syntax, arithmetic, and citation verification for informational and review workflows. It is not legal, tax, or accounting advice, and does not constitute certified eIDAS Qualified Electronic Signatures (QES), EN 16931 compliance certification, or trusted third-party RFC 3161 timestamping. Always have qualified professionals review final legal and financial decisions.
         </div>
       </div>

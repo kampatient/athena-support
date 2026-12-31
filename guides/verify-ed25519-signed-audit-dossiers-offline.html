@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Verify Offline Ed25519-Signed Audit Dossiers on Mac | ATHENA</title>
+  <meta name="description" content="Learn how ATHENA exports self-contained HTML audit dossiers with SHA-256 digests and RFC 8032 Ed25519 cryptographic signatures that recipients can verify completely offline." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/guides/verify-ed25519-signed-audit-dossiers-offline.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can a recipient verify an ATHENA signed audit dossier without installing ATHENA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Exported ATHENA dossiers include a self-contained HTML report, canonical JSON manifest, RFC 8032 Ed25519 signature, and public key. Recipients can verify integrity completely offline in any browser or using our standalone zero-dependency Python verifier script and OpenSSL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does an Ed25519 signature in ATHENA prove and what does it NOT prove?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A valid SHA-256 digest and Ed25519 signature prove mathematically that the exported dossier and manifest have not been altered since signing under that specific local keypair. They do not by themselves prove signer legal identity, trusted third-party RFC 3161 timestamping, or government-accredited eIDAS QES status."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#ffffff; --subtle:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#515154; --border:#d2d2d7; --accent:#0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --subtle:#14161b; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --border:#2c2f38; --accent:#4da3ff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; }
+    .nav { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    main { max-width:860px; margin:0 auto; padding:42px 24px 72px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.18; margin:0 0 16px; }
+    h2 { font-size:1.4rem; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    p, li { color:var(--muted); }
+    pre { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-size:0.9rem; color:var(--text); }
+    .summary { background:var(--subtle); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:20px 0 28px; }
+    .summary strong { color:var(--text); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 10px 12px 0; }
+    .cta:hover { text-decoration:none; opacity:0.92; }
+    .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .faq-item h3 { margin-top:0; color:var(--text); font-size:1.06rem; }
+    footer { border-top:1px solid var(--border); padding:28px 24px; color:var(--muted); font-size:0.9rem; }
+    .foot { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="../index.html"><strong>ATHENA for macOS</strong></a>
+      <div>
+        <a href="../index.html">Home</a> &middot;
+        <a href="./compare-pdf-contracts-offline-mac.html">PDF Guide</a> &middot;
+        <a href="./draftable-adobe-acrobat-offline-mac-alternative.html">Alternatives</a> &middot;
+        <a href="./verify-european-eur-vat-iban-invoices-mac.html">EU Finance</a> &middot;
+        <a href="../support.html">Support</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>How to Export and Verify Offline Ed25519-Signed Audit Dossiers on Mac</h1>
+
+    <div class="summary">
+      <strong>Quick Summary (TL;DR):</strong> An audit trail should never require proprietary vendor software or a live cloud server to verify. <strong>ATHENA: Digital Evidence Vault</strong> exports portable, self-contained HTML comparison dossiers bundled with a canonical JSON manifest, SHA-256 original-file hashes, and a standard RFC 8032 Ed25519 signature. Anyone can verify that a dossier was not tampered with offline using our standalone open verifier script.
+    </div>
+
+    <a class="cta" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">Download ATHENA on the Mac App Store</a>
+
+    <h2>What Is Inside an Exported ATHENA Signed Audit Dossier</h2>
+    <ul>
+      <li><strong><code>report.html</code>:</strong> A clean, print-ready self-contained HTML report listing every detected discrepancy, verbatim page citation, and counsel review decision.</li>
+      <li><strong><code>manifest.json</code>:</strong> Canonical metadata binding the untouched original-file SHA-256 digests, extracted-text digests, and review summary.</li>
+      <li><strong><code>manifest.sig</code> &amp; <code>signing_key.pub</code>:</strong> Standard RFC 8032 Ed25519 cryptographic signature and public signing key generated locally on your Mac.</li>
+    </ul>
+
+    <h2>Independent Offline Verification Without Opening ATHENA</h2>
+    <p>Download our zero-dependency reference script (<a href="../verifier/verify_dossier.py">verify_dossier.py</a>) and verify any exported dossier locally:</p>
+    <pre><code>python3 verify_dossier.py path/to/manifest.json path/to/manifest.sig path/to/public_key.pem</code></pre>
+    <p>Because verification uses standard SHA-256 and Ed25519 cryptography, partners, clients, or auditors on macOS, Linux, or Windows can confirm package integrity years later with zero network calls.</p>
+
+    <h2>Honest Cryptographic Scope</h2>
+    <p>SHA-256 and local Ed25519 signatures verify mathematical integrity against post-signing tampering relative to the displayed signing-key fingerprint. Confirm the key fingerprint with the sender over a separate trusted channel. Local Ed25519 signing is not a government-accredited eIDAS Qualified Electronic Signature (QES) or trusted third-party RFC 3161 timestamp authority.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does ATHENA modify my original PDF or Word files when signing?</h3>
+      <p>No. Original files remain untouched in your local vault; ATHENA computes digests over the original bytes and signs the exported manifest separately.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where is my signing key stored?</h3>
+      <p>Your local Ed25519 signing key is stored on your Mac using macOS Keychain services and never leaves your device.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>ATHENA: Digital Evidence Vault for macOS (Apple Silicon, macOS 14+)</div>
+      <div><a href="https://apps.apple.com/app/id6830319936">Mac App Store</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../TERMS.html">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>

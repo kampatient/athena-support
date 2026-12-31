@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify European EUR Decimals, VAT Math &amp; SEPA IBANs Offline on Mac | ATHENA</title>
+  <meta name="description" content="How EU finance controllers, procurement leads, and cross-border legal teams verify EUR 1.000,00 decimals, VAT arithmetic, ambiguous DD/MM dates, and ISO 7064 SEPA IBANs offline on macOS." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/guides/verify-european-eur-vat-iban-invoices-mac.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I verify European EUR decimals, VAT math, and SEPA IBANs offline on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ATHENA: Digital Evidence Vault runs deterministic financial verification 100% locally on Apple Silicon Macs (macOS 14+). It parses European (1.000,00) and US (1,000.00) decimals, flags ambiguous 1.250 amounts and DD/MM vs MM/DD dates, checks VAT/MwSt./TVA/BTW/IVA/KDV arithmetic consistency, keeps mixed currencies strictly separate, and validates 80+ country ISO 7064 Mod-97 IBAN checksums."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is offline verification important for GDPR compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Vendor invoices, employee rate cards, and client contracts frequently contain personal data and banking coordinates regulated under GDPR. Running verification strictly inside the Mac App Sandbox ensures zero files are transmitted to external cloud servers or third-party AI APIs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ATHENA provide certified tax filing or eIDAS QES signatures?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ATHENA provides deterministic syntax, arithmetic, and textual discrepancy checks plus local Ed25519 integrity signatures to assist human review. It is not certified tax advice, accounting software, or an accredited eIDAS Qualified Electronic Signature service."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#ffffff; --subtle:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#515154; --border:#d2d2d7; --accent:#0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --subtle:#14161b; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --border:#2c2f38; --accent:#4da3ff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; }
+    .nav { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    main { max-width:860px; margin:0 auto; padding:42px 24px 72px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.18; margin:0 0 16px; }
+    h2 { font-size:1.4rem; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    p, li { color:var(--muted); }
+    .summary { background:var(--subtle); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:20px 0 28px; }
+    .summary strong { color:var(--text); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 10px 12px 0; }
+    .cta:hover { text-decoration:none; opacity:0.92; }
+    .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .faq-item h3 { margin-top:0; color:var(--text); font-size:1.06rem; }
+    footer { border-top:1px solid var(--border); padding:28px 24px; color:var(--muted); font-size:0.9rem; }
+    .foot { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="../index.html"><strong>ATHENA for macOS</strong></a>
+      <div>
+        <a href="../index.html">Home</a> &middot;
+        <a href="./compare-pdf-contracts-offline-mac.html">PDF Guide</a> &middot;
+        <a href="./draftable-adobe-acrobat-offline-mac-alternative.html">Alternatives</a> &middot;
+        <a href="./verify-ed25519-signed-audit-dossiers-offline.html">Ed25519 Dossiers</a> &middot;
+        <a href="../support.html">Support</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>How to Verify European EUR Decimals, VAT Math &amp; SEPA IBANs Offline on macOS</h1>
+
+    <div class="summary">
+      <strong>Quick Summary (TL;DR):</strong> Cross-border European contracts and invoices fail silently when US-centric parsers misread <code>100.000,00</code>, mix USD and EUR totals, confuse <code>03/04/2027</code> (March 4 vs. April 3), or ignore a single-digit SEPA IBAN typo. <strong>ATHENA: Digital Evidence Vault</strong> checks European and global financial documents 100% locally on Apple Silicon Macs (macOS 14+) using exact decimal arithmetic, multi-currency isolation across 30+ ISO-4217 currencies, VAT/MwSt./TVA/BTW/IVA/KDV consistency checks, and ISO 7064 Mod-97 IBAN validation across 80+ countries.
+    </div>
+
+    <a class="cta" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">Download ATHENA on the Mac App Store</a>
+
+    <h2>4 Cross-Border Document Traps That Cost Finance &amp; Procurement Teams Hours</h2>
+    <ol>
+      <li><strong>European vs. US Decimal Formatting:</strong> A liability cap or line item written as <code>EUR 1.250</code> or shifted from <code>EUR 100.000,00</code> to <code>EUR 1.000.000,00</code> can be silently misparsed by a factor of 1,000x by naive tools. ATHENA enforces strict locale-aware decimal rules and explicitly flags ambiguous formats instead of guessing.</li>
+      <li><strong>Mixed-Currency Column Errors:</strong> When cross-border order sheets or supplier annexes combine USD, EUR, GBP, CHF, or TRY rows, summing across currencies produces meaningless totals. ATHENA keeps every ISO-4217 currency strictly segregated.</li>
+      <li><strong>Ambiguous Deadlines (`DD/MM/YYYY` vs `MM/DD/YYYY`):</strong> A delivery or cancellation deadline of <code>04/05/2027</code> means May 4 in Berlin or Amsterdam and April 5 in New York. ATHENA flags ambiguous slash/dot dates explicitly for human confirmation.</li>
+      <li><strong>Invalid SEPA IBAN &amp; BIC Syntax:</strong> Invoice fraud and manual transcription typos often hide in a single wrong IBAN digit. ATHENA validates full ISO 13616 country lengths, ISO 7064 Mod-97 check digits, and ISO 9362 BIC syntax completely offline.</li>
+    </ol>
+
+    <h2>Built for GDPR-Conscious European Teams on Apple Silicon</h2>
+    <p>ATHENA is available in all 27 European Union Member States, Switzerland, the United Kingdom, and 174 global Mac App Store territories. Every deterministic check runs inside Apple's Mac App Sandbox with zero telemetry, zero login wall, and zero outbound network transfers by default.</p>
+    <p><em>Scope transparency:</em> The macOS interface is in English while verifying European and multilingual document content (PDF, DOCX, XLSX, CSV, RTF, TXT, plus multilingual Apple Vision OCR). Automated checks support human review and are not certified tax, legal, or statutory audit advice.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Which currencies and tax terms does ATHENA recognize?</h3>
+      <p>ATHENA recognizes 30+ ISO-4217 currencies (including EUR, USD, GBP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, TRY/TL, CAD, AUD, JPY, SGD, AED, and more) and checks arithmetic consistency across VAT, MwSt., TVA, IVA, BTW, Moms, GST, HST, and KDV disclosures.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can ATHENA compare Excel (.xlsx) and CSV files directly?</h3>
+      <p>Yes. ATHENA parses Excel spreadsheets (preserving date, currency, and percentage formatting) and CSV/TSV ledgers locally in memory without uploading files to external services.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does pricing work for EU buyers?</h3>
+      <p>Core two-file local comparison is permanently free on the Mac App Store. Optional Professional tiers (Annual with a 7-day free trial in 1.0.1+, or one-time Lifetime buyout) are billed in your local App Store currency (e.g., EUR, CHF, GBP) via Apple StoreKit 2 with official Apple VAT invoicing.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>ATHENA: Digital Evidence Vault for macOS (Apple Silicon, macOS 14+)</div>
+      <div><a href="https://apps.apple.com/app/id6830319936">Mac App Store</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../TERMS.html">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>

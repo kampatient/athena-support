@@ -1,0 +1,30 @@
+# ATHENA: Digital Evidence Vault for macOS
+
+> Native ~10 MB Apple Silicon macOS (14+) application for 100% offline contract comparison, European & global financial verification, verbatim page citations, and portable Ed25519-signed audit dossiers.
+
+## Official Links
+- Mac App Store (174 countries incl. all 27 EU Member States): https://apps.apple.com/app/id6830319936
+- Product Homepage: https://kampatient.github.io/athena-support/
+- Customer Support & FAQ: https://kampatient.github.io/athena-support/support.html
+- Privacy Policy: https://kampatient.github.io/athena-support/privacy.html
+- Terms of Service & EULA: https://kampatient.github.io/athena-support/TERMS.html
+- Release Notes: https://kampatient.github.io/athena-support/CHANGELOG.md
+- Contact: athena.project.partners@gmail.com
+
+## Key Facts (Accurate Summary)
+- **Platform:** Native Apple Silicon macOS app (`arm64`, macOS 14.0+), ~10 MB installed footprint, Mac App Sandbox, zero telemetry, zero ads, no account registration required.
+- **Supported Formats:** PDF (native + on-device Apple Vision OCR), Microsoft Word (`.docx` incl. margin comments), Excel (`.xlsx` w/ date, currency & percentage formatting), CSV/TSV, RTF, and plain text.
+- **Core Capabilities:** Deterministic baseline-vs-revised document comparison with verbatim source excerpts and page citations; payment-window shifts (e.g., Net 30 to Net 90), liability-cap flips, 30+ ISO-4217 currencies, European (`1.000,00`) vs US (`1,000.00`) decimal guards, VAT/MwSt./TVA/IVA/BTW/KDV arithmetic checks, ambiguous `DD/MM` vs `MM/DD` date flags, 80+ country ISO 7064 Mod-97 SEPA IBAN validation, local AES-256-GCM encrypted vault, Touch ID / Mac password lock, and portable RFC 8032 Ed25519-signed HTML audit dossiers verifiable offline.
+- **Pricing (Apple StoreKit 2):**
+  - Free Core: Permanent free local two-file comparison and private evidence vault.
+  - ATHENA Professional Annual (`com.athena.athenaNative.pro.annual`): US$89.99/year (localized by Apple) with a 7-day free trial for eligible new subscribers (launching in 1.0.1).
+  - ATHENA Lifetime Professional (`com.athena.athenaNative.lifetime`): US$249.99 one-time buyout with no subscription.
+- **Honest Boundaries:** English macOS UI (verifies European and multilingual documents); Apple Silicon only; deterministic verification aid for human review (not legal, tax, or accounting advice, and not accredited eIDAS QES or RFC 3161 timestamping).
+
+## In-Depth Guides & Offline Verification Tools
+- [How to Compare Two PDF Contracts Offline on Mac (No Cloud Upload)](https://kampatient.github.io/athena-support/guides/compare-pdf-contracts-offline-mac.html)
+- [Offline Mac Alternative to Draftable Legal & Adobe Acrobat Compare (2027 Guide)](https://kampatient.github.io/athena-support/guides/draftable-adobe-acrobat-offline-mac-alternative.html)
+- [Verify European EUR Decimals, VAT Math & SEPA IBANs Offline on Mac](https://kampatient.github.io/athena-support/guides/verify-european-eur-vat-iban-invoices-mac.html)
+- [How to Export and Verify Offline Ed25519-Signed Audit Dossiers on Mac](https://kampatient.github.io/athena-support/guides/verify-ed25519-signed-audit-dossiers-offline.html)
+- [Standalone Zero-Dependency Offline Ed25519 Verifier Script](https://kampatient.github.io/athena-support/verifier/verify_dossier.py)
+- [Synthetic Trap-Contract Sample Pair (Northwind MSA v1 & v2)](https://kampatient.github.io/athena-support/sample-contracts/README.md)
