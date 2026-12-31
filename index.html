@@ -3,19 +3,369 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ATHENA for macOS</title>
+  <title>ATHENA for macOS | Private Document &amp; Contract Verification Vault</title>
+  <meta name="description" content="Local-first document comparison, verbatim page citations, and portable Ed25519-signed evidence dossiers for Apple Silicon Macs. Free 2-file core workspace, 7-day free trial then US$89.99/yr, or US$249.99 Lifetime. Available in 174 markets including all 27 EU countries." />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1d1d1f; }
-    a { color: #0066cc; }
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #515154;
+      --border: #d2d2d7;
+      --accent: #0066cc;
+      --accent-hover: #004fa3;
+      --badge-bg: #eef4fb;
+      --badge-text: #004fa3;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0c0f;
+        --bg-subtle: #14161b;
+        --card: #181b22;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: #2c2f38;
+        --accent: #4da3ff;
+        --accent-hover: #79baff;
+        --badge-bg: rgba(77, 163, 255, 0.14);
+        --badge-text: #79baff;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.94rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 auto 18px;
+      max-width: 780px;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+    }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .meta-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    section {
+      padding: 52px 0;
+    }
+    .band {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 0 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .price {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin: 10px 0 4px;
+    }
+    .price-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    ul.clean li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .disclosure {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
-  <h1>ATHENA for macOS</h1>
-  <p>Local-first document comparison, source-grounded citation checks, and portable Ed25519-signed evidence dossiers for Apple Silicon Macs.</p>
-  <ul>
-    <li><a href="./support.html">Customer Support</a></li>
-    <li><a href="./privacy.html">Privacy Policy</a></li>
-    <li><a href="./TERMS.html">Terms of Service &amp; EULA</a></li>
-  </ul>
+  <header>
+    <div class="container nav">
+      <div class="brand">ATHENA · macOS</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Capabilities</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./TERMS.html">Terms &amp; EULA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Native Swift &amp; Rust · Apple Silicon (macOS 14+) · 100% Local-First</span>
+        <h1>Verify contracts, amendments, and invoices without uploading a single page.</h1>
+        <p class="lead">
+          ATHENA is a local-first macOS workspace that compares document revisions on your Mac, binds findings to verbatim page citations, and exports portable Ed25519-signed evidence dossiers you can verify offline.
+        </p>
+        <div class="cta-row">
+          <!-- DEPLOY NOTE: Verify https://apps.apple.com/app/id6830319936 is live after 1.0.0 approval before publishing this file to kampatient/athena-support -->
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">View on the Mac App Store</a>
+          <a class="btn btn-secondary" href="./support.html">Documentation &amp; Support</a>
+        </div>
+        <p class="meta-note">
+          English macOS interface · Live in 174 markets including all 27 EU countries · Deterministic 30+ currency, 80+ country IBAN &amp; multilingual document/OCR support · Permanent Free 2-file comparison · 7-day free trial then US$89.99/yr · or US$249.99 Lifetime one-time
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="container">
+        <h2>Built for professionals who cannot risk cloud leaks or unverified summaries</h2>
+        <p class="section-intro">
+          Every core comparison runs deterministically on your Apple Silicon Mac. No telemetry, no ads, no forced sign-in, and no mandatory cloud backend.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Deterministic Revision Comparison</h3>
+            <p>Compare PDF, DOCX, XLSX, RTF, CSV/TSV, and TXT revisions side by side with exact verbatim source quotes and physical page citations.</p>
+          </div>
+          <div class="card">
+            <h3>Cross-Border Financial &amp; Clause Checks</h3>
+            <p>Detect payment-window shifts (e.g., Net 30 to Net 90), liability-cap edits, multi-currency amounts (USD, EUR, GBP, TRY/TL, CHF, CAD, AUD), ambiguous dates, and VAT/IBAN syntax issues.</p>
+          </div>
+          <div class="card">
+            <h3>Tamper-Evident Local Evidence Vault</h3>
+            <p>Preserve original files untouched with separate original-file and extracted-text SHA-256 digests plus local Ed25519 cryptographic signatures.</p>
+          </div>
+          <div class="card">
+            <h3>Portable Signed Audit Dossiers</h3>
+            <p>Export self-contained HTML reports, counsel review ledgers, and cryptographic manifests (<code>manifest.json</code>, <code>manifest.sig</code>, <code>signing_key.pub</code>) verifiable completely offline.</p>
+          </div>
+          <div class="card">
+            <h3>Private On-Device Architecture</h3>
+            <p>Zero developer-operated servers or tracking SDKs. Optional local runtimes or bring-your-own-key providers stay strictly disabled until you opt in.</p>
+          </div>
+          <div class="card">
+            <h3>Native macOS Speed &amp; Controls</h3>
+            <p>Sandboxed Apple Silicon native app with Keychain-backed encryption, optional Touch ID / Biometric Lock, keyboard shortcuts, and zero subscription lock-in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2>Transparent pricing: Free core, 7-day free trial, or Lifetime buyout</h2>
+        <p class="section-intro">
+          Download ATHENA free from the Mac App Store across 174 markets (including all 27 EU Member States) and test it on your own files first. Start a 7-day free trial on Annual Professional or pay once for Lifetime ownership via Apple StoreKit 2.
+        </p>
+        <div class="pricing-grid">
+          <div class="card">
+            <h3>Core Edition</h3>
+            <div class="price">Free</div>
+            <div class="price-sub">No account, no time limit, no ads</div>
+            <ul class="clean">
+              <li>Local two-file document comparison (PDF, DOCX, XLSX, RTF, CSV, TXT)</li>
+              <li>Verbatim page-grounded discrepancy findings</li>
+              <li>Local Evidence Vault with SHA-256 integrity verification</li>
+              <li>100% offline processing with zero telemetry</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Professional Annual</h3>
+            <div class="price">US$89.99 / yr</div>
+            <div class="price-sub">7-day free trial, then US$89.99/year (localized by Apple). Cancel anytime in Apple Account Settings.</div>
+            <ul class="clean">
+              <li>Multi-document contract &amp; procurement audit workflows</li>
+              <li>Counsel Review Ledger with decision tracking and overrides</li>
+              <li>Portable Ed25519-signed HTML dossiers &amp; evidence capsules</li>
+              <li>Universal EN/TR &amp; European invoice/contract reconciliation</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>ATHENA Lifetime Professional</h3>
+            <div class="price">US$249.99</div>
+            <div class="price-sub">Pay once, own forever with no subscription (less than 1 year of Draftable Legal)</div>
+            <ul class="clean">
+              <li>Every Professional Annual capability with zero recurring billing</li>
+              <li>Permanent local ownership across your Apple Silicon Macs</li>
+              <li>Restore Purchases anytime via your Apple Account</li>
+              <li>Existing v1.0.0 Lifetime buyers honored forever</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="disclosure">
+          <strong>Verification Scope Notice:</strong> ATHENA provides deterministic text, syntax, arithmetic, and citation verification for informational and review workflows. It is not legal, tax, or accounting advice, and does not constitute certified eIDAS Qualified Electronic Signatures (QES), EN 16931 compliance certification, or trusted third-party RFC 3161 timestamping. Always have qualified professionals review final legal and financial decisions.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>ATHENA: Digital Evidence Vault for macOS</div>
+      <div class="footer-links">
+        <a href="mailto:athena.project.partners@gmail.com">athena.project.partners@gmail.com</a>
+        <a href="./support.html">Customer Support</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./TERMS.html">Terms of Service &amp; EULA</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
