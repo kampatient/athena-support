@@ -23,9 +23,10 @@
   </style>
 </head>
 <body>
-  <span class="badge">Apple Standard EULA / Non-Consumable Lifetime Tier</span>
+  <!-- STAGED FOR 1.0.1: Copy to kampatient/athena-support/TERMS.html only after 1.0.0 approves and when submitting 1.0.1 -->
+  <span class="badge">Apple Standard EULA / Annual Subscription &amp; Lifetime Tiers</span>
   <h1>ATHENA Terms of Service &amp; EULA</h1>
-  <div class="meta">Effective Date: November 26, 2026 | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
+  <div class="meta">Effective Date: 1.0.1 Release | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
 
   <h2>1. Standard Apple EULA &amp; License Grant</h2>
   <p>ATHENA is licensed, not sold, for use on Apple-branded macOS computers that you own or control. Where downloaded through Apple's Mac App Store, your license is governed by Apple's Licensed Application End User License Agreement (Standard EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>, supplemented by the product-specific disclosures below.</p>
@@ -35,15 +36,17 @@
 
   <h2>3. Professional Review &amp; Cryptographic Scope Disclaimer</h2>
   <ul>
-    <li><strong>Human Verification Required:</strong> ATHENA provides bounded document extraction, cross-document comparison, numeric reconciliation, and optional AI-assisted synthesis. All generated findings, citations, and draft summaries must be reviewed by a qualified human professional before operational, financial, or contractual reliance.</li>
+    <li><strong>Human Verification Required:</strong> ATHENA provides bounded document extraction, cross-document comparison, numeric reconciliation, and optional user-configured AI synthesis. All generated findings, citations, and draft summaries must be reviewed by a qualified human professional before operational, financial, or contractual reliance.</li>
     <li><strong>Not Legal, Financial, Tax, or Medical Advice:</strong> Outputs produced by ATHENA are analytical aids only and do not constitute legal counsel, certified accounting, or regulated advisory services.</li>
-    <li><strong>Cryptographic Integrity vs. Legal Identity:</strong> <code>SHA-256</code> digests verify byte-level or extracted-text integrity against tampering after intake, and local <code>Ed25519</code> signatures verify mathematical authenticity relative to the local signing keypair. Neither constitutes a government-accredited qualified electronic signature, trusted third-party timestamp authority, or guaranteed judicial chain-of-custody certification.</li>
+    <li><strong>Cryptographic Integrity vs. Legal Identity:</strong> <code>SHA-256</code> digests verify byte-level or extracted-text integrity against tampering after intake, and local <code>Ed25519</code> signatures verify mathematical authenticity relative to the local signing keypair. Neither constitutes a government-accredited qualified electronic signature (eIDAS QES), trusted third-party timestamp authority (RFC 3161), or guaranteed judicial chain-of-custody certification.</li>
   </ul>
 
-  <h2>4. In-App Purchases (Lifetime Professional Unlock)</h2>
+  <h2>4. In-App Purchases &amp; Subscriptions</h2>
   <ul>
-    <li><strong>One-Time Non-Consumable Unlock:</strong> ATHENA offers core verification workflows free of charge and an optional one-time, non-consumable <strong>Lifetime Professional</strong> unlock (<code>com.athena.athenaNative.lifetime</code>; initial US storefront price US$79.99, billed in your local App Store currency as displayed via Apple StoreKit 2). ATHENA charges no recurring subscriptions.</li>
-    <li><strong>Restoration &amp; Revocation:</strong> Purchases are verified cryptographically through Apple StoreKit 2, may be restored on eligible Macs signed into the same Apple ID via <strong>Settings &gt; Restore Purchases</strong>, and remain subject to Apple Media Services refund and revocation policies.</li>
+    <li><strong>Free Core Edition:</strong> ATHENA provides permanent local two-file document comparison and SHA-256 integrity verification free of charge with no ads and no tracking.</li>
+    <li><strong>ATHENA Professional Annual Subscription (<code>com.athena.athenaNative.pro.annual</code>):</strong> Optional auto-renewable 1-year subscription billed through your Apple Account at the localized price displayed in Apple StoreKit 2. Eligible new subscribers receive a <strong>7-day free trial</strong>; unless canceled at least 24 hours before the end of the trial or current billing period, the subscription automatically renews at the displayed annual price. You can manage or cancel your subscription anytime in <strong>System Settings &gt; Apple Account &gt; Media &amp; Purchases &gt; Subscriptions</strong>.</li>
+    <li><strong>ATHENA Lifetime Professional (<code>com.athena.athenaNative.lifetime</code>):</strong> Optional one-time, non-consumable purchase billed in your local App Store currency as displayed via Apple StoreKit 2, with no recurring billing. Existing v1.0.0 Lifetime Professional purchases remain honored permanently.</li>
+    <li><strong>Restoration &amp; Refunds:</strong> Purchases and subscriptions are verified cryptographically through Apple StoreKit 2, may be restored on eligible Macs signed into the same Apple Account via <strong>Settings &gt; Restore Purchases</strong>, and remain subject to Apple Media Services billing, refund, and revocation policies.</li>
   </ul>
 
   <h2>5. Limitation of Liability &amp; Statutory Consumer Rights</h2>

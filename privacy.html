@@ -25,7 +25,7 @@
 <body>
   <span class="badge">Apple App Store Privacy Disclosure</span>
   <h1>ATHENA Privacy Policy</h1>
-  <div class="meta">Effective Date: November 26, 2026 | Last Updated: December 4, 2026 | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
+  <div class="meta">Effective Date: November 26, 2026 | Last Updated: December 31, 2026 | Application: ATHENA Native macOS (<code>com.athena.native.app</code> / <code>ATHENA.app</code>) | Publisher: ATHENA Intelligence Systems</div>
 
   <h2>1. Zero Developer Telemetry &amp; On-Device Data Custody</h2>
   <p>ATHENA is engineered as a local-first document analysis, comparison, and cryptographic evidence application for macOS. ATHENA Intelligence Systems operates no customer telemetry servers, advertising SDKs, or cloud document storage.</p>
@@ -39,9 +39,9 @@
   <p>Core document ingestion, multi-format comparison, contract audit checks, and portable capsule sealing run locally on your Mac without requiring an internet connection. Specific network connections occur only in the scenarios disclosed below:</p>
   <ul>
     <li><strong>Localhost Runtime Discovery (Loopback Only):</strong> To detect optional local AI runtimes running on your own Mac (such as Ollama, LM Studio, or vLLM), ATHENA probes local loopback ports on <code>127.0.0.1</code> (ports <code>11434</code>, <code>1234</code>, <code>8000</code>, and <code>8080</code>). Loopback traffic never leaves your computer or crosses an external network interface.</li>
-    <li><strong>Apple StoreKit 2 Entitlement Verification:</strong> ATHENA uses Apple's native StoreKit 2 framework to display localized pricing and verify or restore the optional one-time Lifetime Professional in-app purchase (<code>com.athena.athenaNative.lifetime</code>). Payment processing and Apple ID verification are handled directly by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>; ATHENA never receives your billing address or payment card details.</li>
+    <li><strong>Apple StoreKit 2 Entitlement Verification:</strong> ATHENA uses Apple's native StoreKit 2 framework to display localized pricing and verify or restore the optional ATHENA Professional Annual Subscription (<code>com.athena.athenaNative.pro.annual</code>) and optional one-time Lifetime Professional in-app purchase (<code>com.athena.athenaNative.lifetime</code>). Payment processing and Apple ID verification are handled directly by Apple under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>; ATHENA never receives your billing address or payment card details.</li>
     <li><strong>Strict Local-Only Mode (Application Firewall):</strong> When enabled in <strong>Settings &gt; Privacy</strong>, ATHENA blocks non-loopback external HTTP/HTTPS requests from its AI model router and online research connectors. (This setting governs ATHENA's own outbound application requests and does not modify macOS system-wide firewall rules or Apple operating-system StoreKit daemons.)</li>
-    <li><strong>Optional Bring-Your-Own-Key (BYOK) Cloud AI Providers:</strong> Only if you explicitly configure your own API key or endpoint (Google Gemini <code>generativelanguage.googleapis.com</code>, OpenRouter <code>openrouter.ai</code>, or a custom OpenAI-compatible HTTPS endpoint), prompts you submit to that provider are transmitted directly over TLS from your Mac to your chosen endpoint under that provider's privacy terms. Private memory records protected by ATHENA's on-device memory firewall are excluded unless explicitly submitted by you.</li>
+    <li><strong>Optional Bring-Your-Own-Key (BYOK) Cloud AI Providers &amp; Explicit Consent:</strong> Only if you explicitly configure your own API key or endpoint (Google Gemini <code>generativelanguage.googleapis.com</code>, OpenRouter <code>openrouter.ai</code>, or a custom OpenAI-compatible HTTPS endpoint) and grant explicit per-provider data-sharing consent inside ATHENA (revocable anytime under <strong>Settings &gt; Privacy</strong>), prompts you submit to that provider are transmitted directly over TLS from your Mac to your chosen endpoint under that provider's privacy terms. Private memory records protected by ATHENA's on-device memory firewall are blocked from outbound cloud or plugin transfers.</li>
     <li><strong>Optional User-Initiated Research, Model Downloads &amp; Exports:</strong> Public scholarly and reference connectors (<code>arXiv</code>, <code>PubMed</code>, <code>Crossref</code>, <code>Wikipedia</code>, <code>Open-Meteo</code>, <code>GitHub API</code>), optional local-model catalog downloads (<code>Hugging Face</code>), and optional user-authenticated document export (<code>Google Docs API</code>) execute only when you explicitly invoke them.</li>
   </ul>
 
@@ -57,7 +57,7 @@
   <h2>4. Spotlight &amp; Audio/Camera Permissions</h2>
   <ul>
     <li><strong>Spotlight Indexing (Opt-In Only):</strong> Indexing notes into macOS CoreSpotlight is <strong>disabled by default</strong>. Enabling it requires explicit opt-in under <strong>Settings &gt; Privacy</strong>, and turning it off immediately purges ATHENA items from the local Spotlight index.</li>
-    <li><strong>No Microphone, Camera, or Read Aloud Access:</strong> This macOS 1.0 release requests neither microphone nor camera entitlements, and excludes microphone recording and Read Aloud voice synthesis.</li>
+    <li><strong>No Microphone, Camera, or Read Aloud Access:</strong> ATHENA requests neither microphone nor camera entitlements, and excludes microphone recording and Read Aloud voice synthesis.</li>
   </ul>
 
   <h2>5. Data Retention, Portability &amp; One-Click Deletion</h2>
@@ -67,6 +67,6 @@
   </ul>
 
   <h2>6. Contact &amp; Privacy Inquiries</h2>
-  <p>For questions regarding this Privacy Policy or ATHENA's security architecture, please visit <a href="https://github.com/kampatient/ATHENA">https://github.com/kampatient/ATHENA</a> or file a privacy inquiry via <a href="https://github.com/kampatient/ATHENA/issues">https://github.com/kampatient/ATHENA/issues</a>.</p>
+  <p>For questions regarding this Privacy Policy or ATHENA's local-first privacy architecture, please email <a href="mailto:athena.project.partners@gmail.com">athena.project.partners@gmail.com</a> or visit the <a href="./support.html">ATHENA Support Page</a>.</p>
 </body>
 </html>
