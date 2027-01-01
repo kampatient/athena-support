@@ -26,5 +26,8 @@
 - [Offline Mac Alternative to Draftable Legal & Adobe Acrobat Compare (2027 Guide)](https://kampatient.github.io/athena-support/guides/draftable-adobe-acrobat-offline-mac-alternative.html)
 - [Verify European EUR Decimals, VAT Math & SEPA IBANs Offline on Mac](https://kampatient.github.io/athena-support/guides/verify-european-eur-vat-iban-invoices-mac.html)
 - [How to Export and Verify Offline Ed25519-Signed Audit Dossiers on Mac](https://kampatient.github.io/athena-support/guides/verify-ed25519-signed-audit-dossiers-offline.html)
+- [Vertragsvergleich ohne Cloud auf dem Mac (Deutsch / DACH)](https://kampatient.github.io/athena-support/guides/de-vertragsvergleich-offline-mac.html)
+- [Comparer deux contrats PDF hors ligne sur Mac (Français / RGPD)](https://kampatient.github.io/athena-support/guides/fr-comparer-contrats-pdf-hors-ligne-mac.html)
+- [PDF-contracten en documenten offline vergelijken op Mac (Nederlands / AVG)](https://kampatient.github.io/athena-support/guides/nl-contracten-pdf-offline-vergelijken-mac.html)
 - [Standalone Zero-Dependency Offline Ed25519 Verifier Script](https://kampatient.github.io/athena-support/verifier/verify_dossier.py)
 - [Synthetic Trap-Contract Sample Pair (Northwind MSA v1 & v2)](https://kampatient.github.io/athena-support/sample-contracts/README.md)

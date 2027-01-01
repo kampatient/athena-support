@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twee PDF-contracten en facturen offline vergelijken op Mac (AVG) | ATHENA</title>
+  <meta name="description" content="Vergelijk PDF-, Word- (.docx), Excel- (.xlsx) contracten en Europese facturen (EUR, BTW, SEPA IBAN) 100% offline op Apple Silicon Mac zonder cloud-upload." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/guides/nl-contracten-pdf-offline-vergelijken-mac.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Hoe vergelijk ik twee PDF-contracten offline op een Mac zonder cloud-upload?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Met ATHENA: Digital Evidence Vault (~10 MB native Apple Silicon macOS 14+ app) vergelijkt u PDF, Word (.docx), Excel (.xlsx), CSV, RTF en tekstbestanden 100% lokaal in de Mac App Sandbox zonder account of telemetrie. Lokale 2-bestandenvergelijking is blijvend gratis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Controleert ATHENA Europese decimalen, BTW en SEPA IBAN-nummers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. ATHENA herkent Europese decimalen (EUR 100.000,00 vs 1.000.000,00), BTW-rekenfouten, meerduidige datums (DD/MM vs MM/DD), 30+ valuta's en ISO 7064 Mod-97 SEPA IBAN-controles in meer dan 80 landen."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#ffffff; --subtle:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#515154; --border:#d2d2d7; --accent:#0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --subtle:#14161b; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --border:#2c2f38; --accent:#4da3ff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; }
+    .nav { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    main { max-width:860px; margin:0 auto; padding:42px 24px 72px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.45rem); line-height:1.18; margin:0 0 16px; }
+    h2 { font-size:1.38rem; margin:34px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    p, li { color:var(--muted); }
+    .summary { background:var(--subtle); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:20px 0 28px; }
+    .summary strong { color:var(--text); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 10px 12px 0; }
+    .cta:hover { text-decoration:none; opacity:0.92; }
+    .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .faq-item h3 { margin-top:0; color:var(--text); font-size:1.05rem; }
+    footer { border-top:1px solid var(--border); padding:28px 24px; color:var(--muted); font-size:0.9rem; }
+    .foot { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="../index.html"><strong>ATHENA for macOS</strong></a>
+      <div>
+        <a href="../index.html">Home</a> &middot;
+        <a href="./de-vertragsvergleich-offline-mac.html">Deutsch</a> &middot;
+        <a href="./fr-comparer-contrats-pdf-hors-ligne-mac.html">Français</a> &middot;
+        <a href="./compare-pdf-contracts-offline-mac.html">English</a> &middot;
+        <a href="../support.html">Support</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>Twee PDF-contracten en facturen offline vergelijken op Mac (AVG-vriendelijk)</h1>
+
+    <div class="summary">
+      <strong>Korte samenvatting (TL;DR):</strong> Juristen, inkoop- en financeteams in Nederland en België willen vertrouwelijke contracten en facturen niet uploaden naar een webtool. <strong>ATHENA: Digital Evidence Vault</strong> (~10 MB native Apple Silicon-app voor macOS 14+) vergelijkt PDF-, Word- (<code>.docx</code>), Excel- (<code>.xlsx</code>), CSV-, RTF- en tekstbestanden 100% lokaal op uw Mac, koppelt elke wijziging aan het exacte paginacitaat, controleert EUR-decimalen, BTW-berekeningen en SEPA IBAN-nummers, en exporteert offline verifieerbare Ed25519-auditdossiers. Lokale vergelijking van 2 bestanden is blijvend gratis.
+    </div>
+
+    <a class="cta" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">Bekijk ATHENA in de Mac App Store</a>
+
+    <h2>Subtiele contract- en factuurwijzigingen die snel over het hoofd worden gezien</h2>
+    <ul>
+      <li><strong>Aansprakelijkheid gewijzigd door één woord:</strong> uitsluiting van gevolgschade veranderd in insluiting.</li>
+      <li><strong>Europese decimaalfouten:</strong> <code>EUR 100.000,00</code> gewijzigd naar <code>EUR 1.000.000,00</code> of excl. BTW naar incl. BTW.</li>
+      <li><strong>Betalingstermijn en stilzwijgende verlenging:</strong> van 30 dagen naar 90 dagen of automatische verlenging met 24 maanden.</li>
+      <li><strong>Onjuiste SEPA IBAN:</strong> één fout cijfer direct lokaal gesignaleerd via ISO 7064 Mod-97.</li>
+    </ul>
+
+    <h2>Transparantie over taal, privacy en prijzen</h2>
+    <p><strong>Taalnotitie:</strong> De macOS-interface is in het Engels; ATHENA controleert echter Nederlandse en Europese documenten, EUR-bedragen, BTW en SEPA IBAN-nummers volledig offline in de Mac App Sandbox.</p>
+    <p><strong>Prijzen (Apple StoreKit 2):</strong> Lokale 2-bestandenvergelijking is blijvend gratis (geen account, geen reclame, geen tracking). Optioneel: Professional Annual (7 dagen gratis proberen vanaf versie 1.0.1) of Lifetime Professional (eenmalige aankoop zonder abonnement).</p>
+    <p><em>Disclaimer:</em> ATHENA biedt deterministische tekst-, reken- en syntaxiscontrole ter ondersteuning van menselijke beoordeling en is geen juridisch, fiscaal of accountantsadvies.</p>
+
+    <h2>Veelgestelde vragen (FAQ)</h2>
+    <div class="faq-item">
+      <h3>Verlaten mijn documenten ooit mijn Mac?</h3>
+      <p>Nee. Alle kerncontroles, Apple Vision OCR, BTW-/IBAN-verificatie en Ed25519-ondertekening draaien 100% lokaal op uw Apple Silicon Mac.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kan ik naast PDF ook Word en Excel vergelijken?</h3>
+      <p>Ja. ATHENA ondersteunt PDF, Microsoft Word (<code>.docx</code> incl. opmerkingen), Excel (<code>.xlsx</code>), CSV, RTF en platte tekst.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>ATHENA: Digital Evidence Vault voor macOS (Apple Silicon, macOS 14+)</div>
+      <div><a href="https://apps.apple.com/app/id6830319936">Mac App Store</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../TERMS.html">Voorwaarden</a></div>
+    </div>
+  </footer>
+</body>
+</html>

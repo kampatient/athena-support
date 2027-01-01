@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zwei PDF-Verträge &amp; Rechnungen offline auf dem Mac vergleichen (DSGVO-freundlich) | ATHENA</title>
+  <meta name="description" content="Verträge, Nachträge, Word- und Excel-Dateien sowie EUR-, MwSt.- und SEPA-IBAN-Angaben 100 % offline auf Apple Silicon Macs vergleichen — ohne Cloud-Upload und ohne Konto." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/guides/de-vertragsvergleich-offline-mac.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie kann ich zwei PDF-Verträge DSGVO-konform und offline auf dem Mac vergleichen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mit ATHENA: Digital Evidence Vault (ca. 10 MB native Apple-Silicon-App für macOS 14+) vergleichen Sie PDF-, Word- (.docx), Excel- (.xlsx), CSV-, RTF- und Textdateien vollständig lokal in der Mac App Sandbox ohne Cloud-Upload, ohne Konto und ohne Telemetrie. Der lokale 2-Datei-Vergleich ist dauerhaft kostenlos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Prüft ATHENA europäische Dezimalformate, MwSt. und SEPA-IBANs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. ATHENA erkennt europäische Dezimalformate (EUR 100.000,00 vs. 1.000.000,00), mehrdeutige Datumsangaben (TT/MM vs. MM/TT), MwSt.-Rechenabweichungen über 30+ Währungen sowie ISO-7064-Mod-97-IBAN-Prüfsummen in über 80 Ländern."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "In welcher Sprache ist die Benutzeroberfläche von ATHENA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die macOS-Benutzeroberfläche ist auf Englisch; ATHENA prüft jedoch Verträge, Nachträge und Rechnungen auf Deutsch und in weiteren europäischen Sprachen (inkl. mehrsprachigem Apple Vision OCR) vollständig offline."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#ffffff; --subtle:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#515154; --border:#d2d2d7; --accent:#0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --subtle:#14161b; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --border:#2c2f38; --accent:#4da3ff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; }
+    .nav { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    main { max-width:860px; margin:0 auto; padding:42px 24px 72px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.45rem); line-height:1.18; margin:0 0 16px; }
+    h2 { font-size:1.38rem; margin:34px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    p, li { color:var(--muted); }
+    .summary { background:var(--subtle); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:20px 0 28px; }
+    .summary strong { color:var(--text); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 10px 12px 0; }
+    .cta:hover { text-decoration:none; opacity:0.92; }
+    .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .faq-item h3 { margin-top:0; color:var(--text); font-size:1.05rem; }
+    footer { border-top:1px solid var(--border); padding:28px 24px; color:var(--muted); font-size:0.9rem; }
+    .foot { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="../index.html"><strong>ATHENA for macOS</strong></a>
+      <div>
+        <a href="../index.html">Startseite</a> &middot;
+        <a href="./fr-comparer-contrats-pdf-hors-ligne-mac.html">Français</a> &middot;
+        <a href="./nl-contracten-pdf-offline-vergelijken-mac.html">Nederlands</a> &middot;
+        <a href="./compare-pdf-contracts-offline-mac.html">English</a> &middot;
+        <a href="../support.html">Support</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>Zwei PDF-Verträge &amp; Rechnungen offline auf dem Mac vergleichen (DSGVO-freundlich)</h1>
+
+    <div class="summary">
+      <strong>Kurzfassung (TL;DR):</strong> Juristen, Einkäufer und Finanzteams in Deutschland, Österreich und der Schweiz dürfen vertrauliche Verträge, Nachträge und Rechnungen oft nicht in Cloud-Tools hochladen. <strong>ATHENA: Digital Evidence Vault</strong> (ca. 10 MB native Apple-Silicon-App für macOS 14+) vergleicht PDF, Word (<code>.docx</code>), Excel (<code>.xlsx</code>), CSV, RTF und Textdateien zu 100 % lokal auf Ihrem Mac, belegt jede Änderung mit wörtlichem Seitenzitat, prüft EUR-Dezimalformate, MwSt.-Rechnungen und SEPA-IBANs und exportiert offline verifizierbare Ed25519-Prüfdossiers. Der 2-Datei-Vergleich ist dauerhaft kostenlos.
+    </div>
+
+    <a class="cta" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">ATHENA im Mac App Store ansehen</a>
+
+    <h2>Typische versteckte Änderungen in Vertrags- und Rechnungsentwürfen</h2>
+    <ul>
+      <li><strong>Haftungsänderung durch ein einziges Wort:</strong> Wechsel von ausgeschlossener zu eingeschlossener Haftung für Folgeschäden.</li>
+      <li><strong>Europäische Dezimalsprünge:</strong> <code>EUR 100.000,00</code> wird unauffällig zu <code>EUR 1.000.000,00</code> oder <code>zzgl. MwSt.</code> zu <code>inkl. MwSt.</code>.</li>
+      <li><strong>Verlängerte Zahlungsziele &amp; stille Verlängerung:</strong> Wechsel von <code>Netto 30 Tage</code> auf <code>Netto 90 Tage</code> oder automatische 24-Monats-Verlängerung.</li>
+      <li><strong>Fehlerhafte SEPA-IBAN:</strong> Zwei geänderte Ziffern in einer deutschen oder europäischen IBAN (sofort erkannt über ISO 7064 Mod-97).</li>
+    </ul>
+
+    <h2>Transparenz zu Sprache, Datenschutz &amp; Preisen</h2>
+    <p><strong>Sprachhinweis:</strong> Die Benutzeroberfläche ist auf Englisch; ATHENA analysiert jedoch deutsche und europäische Dokumente, EUR-Beträge, MwSt.-Angaben und SEPA-IBANs vollständig offline in der Mac App Sandbox (Apple Silicon, macOS 14+).</p>
+    <p><strong>Preise (Apple StoreKit 2):</strong> Der lokale 2-Datei-Vergleich und der lokale Beweis-Tresor sind dauerhaft kostenlos (ohne Konto, ohne Werbung, ohne Telemetrie). Optional stehen Professional Annual (7 Tage kostenlos testen in Version 1.0.1+) sowie Lifetime Professional (Einmalzahlung ohne Abo) zur Verfügung.</p>
+    <p><em>Wichtiger Hinweis:</em> ATHENA ist ein deterministisches Werkzeug zur Text-, Rechen- und Syntaxprüfung und ersetzt keine Rechts-, Steuer- oder Wirtschaftsprüfungsberatung.</p>
+
+    <h2>Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h3>Werden meine Verträge in eine Cloud oder an eine KI hochgeladen?</h3>
+      <p>Nein. Alle Kernfunktionen (Dokumentenvergleich, Apple Vision OCR, MwSt.-/IBAN-Prüfung und Ed25519-Signierung) laufen zu 100 % offline auf Ihrem Mac.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Welche Dateiformate werden unterstützt?</h3>
+      <p>PDF (inkl. gescannter Seiten per lokalem OCR), Microsoft Word (<code>.docx</code> inkl. Kommentaren), Excel (<code>.xlsx</code>), CSV, RTF und Textdateien.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>ATHENA: Digital Evidence Vault für macOS (Apple Silicon, macOS 14+)</div>
+      <div><a href="https://apps.apple.com/app/id6830319936">Mac App Store</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Datenschutz</a> &middot; <a href="../TERMS.html">Nutzungsbedingungen</a></div>
+    </div>
+  </footer>
+</body>
+</html>

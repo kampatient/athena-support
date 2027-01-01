@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comparer deux contrats PDF et factures hors ligne sur Mac (RGPD) | ATHENA</title>
+  <meta name="description" content="Comparez contrats PDF, Word (.docx), Excel (.xlsx) et factures européennes (EUR, TVA, IBAN SEPA) 100 % hors ligne sur Mac Apple Silicon sans téléversement cloud." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/guides/fr-comparer-contrats-pdf-hors-ligne-mac.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Comment comparer deux contrats PDF hors ligne sur Mac en respectant le RGPD ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ATHENA: Digital Evidence Vault (~10 Mo, application native Apple Silicon pour macOS 14+) compare vos fichiers PDF, Word (.docx), Excel (.xlsx), CSV, RTF et texte à 100 % en local dans le bac à sable macOS, sans téléversement cloud, sans compte et sans télémétrie. La comparaison locale de 2 fichiers est gratuite sans limite de durée."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ATHENA vérifie-t-il les formats européens (EUR, TVA, IBAN SEPA) ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. ATHENA contrôle les décimales européennes (100.000,00 vs 1.000.000,00), la cohérence arithmétique de la TVA, les dates ambiguës (JJ/MM vs MM/JJ), plus de 30 devises et la syntaxe IBAN ISO 7064 dans plus de 80 pays."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#ffffff; --subtle:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#515154; --border:#d2d2d7; --accent:#0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --subtle:#14161b; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --border:#2c2f38; --accent:#4da3ff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; }
+    .nav { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    main { max-width:860px; margin:0 auto; padding:42px 24px 72px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.45rem); line-height:1.18; margin:0 0 16px; }
+    h2 { font-size:1.38rem; margin:34px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    p, li { color:var(--muted); }
+    .summary { background:var(--subtle); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:20px 0 28px; }
+    .summary strong { color:var(--text); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 10px 12px 0; }
+    .cta:hover { text-decoration:none; opacity:0.92; }
+    .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .faq-item h3 { margin-top:0; color:var(--text); font-size:1.05rem; }
+    footer { border-top:1px solid var(--border); padding:28px 24px; color:var(--muted); font-size:0.9rem; }
+    .foot { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="../index.html"><strong>ATHENA for macOS</strong></a>
+      <div>
+        <a href="../index.html">Accueil</a> &middot;
+        <a href="./de-vertragsvergleich-offline-mac.html">Deutsch</a> &middot;
+        <a href="./nl-contracten-pdf-offline-vergelijken-mac.html">Nederlands</a> &middot;
+        <a href="./compare-pdf-contracts-offline-mac.html">English</a> &middot;
+        <a href="../support.html">Support</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>Comparer deux contrats PDF et factures hors ligne sur Mac (respectueux du RGPD)</h1>
+
+    <div class="summary">
+      <strong>Résumé rapide (TL;DR) :</strong> Pour les juristes, directions achats et équipes financières en France, Belgique, Suisse et au Luxembourg, envoyer un contrat confidentiel sur un site web de comparaison est souvent interdit par vos clauses de confidentialité ou le RGPD. <strong>ATHENA: Digital Evidence Vault</strong> (~10 Mo, natif Apple Silicon, macOS 14+) compare vos fichiers PDF, Word (<code>.docx</code>), Excel (<code>.xlsx</code>), CSV, RTF et texte à 100 % hors ligne sur Mac, relie chaque écart à sa citation exacte et sa page, vérifie les montants EUR, la TVA et les IBAN SEPA, et exporte des dossiers signés Ed25519 vérifiables hors ligne. La comparaison locale de 2 fichiers est gratuite de façon permanente.
+    </div>
+
+    <a class="cta" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">Voir ATHENA sur le Mac App Store</a>
+
+    <h2>Les modifications subtiles que la relecture rapide laisse passer</h2>
+    <ul>
+      <li><strong>Inversion de responsabilité sur un seul mot :</strong> passage d'une exclusion à une inclusion des dommages indirects.</li>
+      <li><strong>Écarts décimaux européens :</strong> <code>EUR 100.000,00</code> modifié en <code>EUR 1.000.000,00</code> ou passage de HT à TTC.</li>
+      <li><strong>Délais de paiement et reconduction tacite :</strong> passage de 30 à 90 jours ou renouvellement automatique de 24 mois.</li>
+      <li><strong>Erreur de chiffre dans un IBAN SEPA :</strong> vérifiée immédiatement hors ligne selon la norme ISO 7064 Mod-97.</li>
+    </ul>
+
+    <h2>Transparence : langue, confidentialité et tarifs</h2>
+    <p><strong>Note linguistique :</strong> L'interface macOS est en anglais, tandis qu'ATHENA compare et vérifie vos contrats et factures en français et aux formats européens (EUR, TVA, IBAN SEPA, OCR multilingue) sans aucun envoi cloud.</p>
+    <p><strong>Tarification (Apple StoreKit 2) :</strong> Comparaison locale de 2 fichiers gratuite à vie (sans compte ni suivi). Options Professional Annual (essai gratuit 7 jours dans la version 1.0.1+) ou Lifetime Professional (paiement unique sans abonnement).</p>
+    <p><em>Avertissement :</em> ATHENA fournit une vérification déterministe de texte et de calcul pour assister la relecture humaine et ne constitue pas un conseil juridique, fiscal ou comptable.</p>
+
+    <h2>Questions fréquentes (FAQ)</h2>
+    <div class="faq-item">
+      <h3>Mes contrats quittent-ils mon Mac ?</h3>
+      <p>Non. Toute la comparaison, l'OCR Apple Vision, la vérification TVA/IBAN et la signature Ed25519 fonctionnent 100 % en local dans le bac à sable macOS.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Puis-je vérifier un dossier exporté sans ouvrir ATHENA ?</h3>
+      <p>Oui. Chaque dossier signé inclut un rapport HTML autonome, un manifeste JSON et une signature standard Ed25519 vérifiable hors ligne.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>ATHENA: Digital Evidence Vault pour macOS (Apple Silicon, macOS 14+)</div>
+      <div><a href="https://apps.apple.com/app/id6830319936">Mac App Store</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Confidentialité</a> &middot; <a href="../TERMS.html">Conditions</a></div>
+    </div>
+  </footer>
+</body>
+</html>
