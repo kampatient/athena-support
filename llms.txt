@@ -23,6 +23,8 @@
 
 ## In-Depth Guides & Offline Verification Tools
 - [How to Compare Two PDF Contracts Offline on Mac (No Cloud Upload)](https://kampatient.github.io/athena-support/guides/compare-pdf-contracts-offline-mac.html)
+- [How to Compare Two Excel (.xlsx) Spreadsheets Offline on Mac](https://kampatient.github.io/athena-support/guides/compare-excel-xlsx-spreadsheets-offline-mac.html)
+- [How to Compare Word (.docx) Contracts & Margin Comments Offline on Mac](https://kampatient.github.io/athena-support/guides/review-word-docx-comments-revisions-offline-mac.html)
 - [Offline Mac Alternative to Draftable Legal & Adobe Acrobat Compare (2027 Guide)](https://kampatient.github.io/athena-support/guides/draftable-adobe-acrobat-offline-mac-alternative.html)
 - [Verify European EUR Decimals, VAT Math & SEPA IBANs Offline on Mac](https://kampatient.github.io/athena-support/guides/verify-european-eur-vat-iban-invoices-mac.html)
 - [How to Export and Verify Offline Ed25519-Signed Audit Dossiers on Mac](https://kampatient.github.io/athena-support/guides/verify-ed25519-signed-audit-dossiers-offline.html)

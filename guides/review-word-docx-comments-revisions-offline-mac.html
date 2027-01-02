@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Compare Word (.docx) Contracts &amp; Margin Comments Offline on Mac | ATHENA</title>
+  <meta name="description" content="Compare two Microsoft Word (.docx) contract drafts, catch silent edits made with Track Changes turned off, and inspect margin comments 100% offline on Apple Silicon Macs." />
+  <link rel="canonical" href="https://kampatient.github.io/athena-support/guides/review-word-docx-comments-revisions-offline-mac.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I catch silent edits in a Word (.docx) contract when the other side turned Track Changes off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run a deterministic baseline-vs-revised comparison locally on your Mac. ATHENA: Digital Evidence Vault compares your original .docx draft against the returned .docx or PDF completely offline, surfacing silent text, liability, payment-window, currency, and date edits even when Word Track Changes was disabled."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ATHENA read Word (.docx) margin comments as well as body text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ATHENA extracts both document body text and OOXML margin comments from .docx files locally on-device so negotiation notes and fee caveats in the margins are not overlooked."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compare a Word (.docx) draft directly against a final PDF sent for signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. A common closing workflow is comparing your last approved Word (.docx) agreement directly against the counterparty's clean signature PDF completely offline on your Mac to verify no last-minute clauses changed during PDF export."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ATHENA upload my Word contracts to Microsoft or any third-party cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ATHENA runs 100% offline inside the Mac App Sandbox on Apple Silicon (macOS 14+) with zero developer servers, zero telemetry, and no mandatory account. Core two-file comparison is permanently free on the Mac App Store."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#ffffff; --subtle:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#515154; --border:#d2d2d7; --accent:#0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --subtle:#14161b; --card:#181b22; --text:#f5f5f7; --muted:#a1a1a6; --border:#2c2f38; --accent:#4da3ff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; }
+    .nav { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    main { max-width:860px; margin:0 auto; padding:42px 24px 72px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.18; margin:0 0 16px; }
+    h2 { font-size:1.4rem; margin:36px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    h3 { font-size:1.08rem; margin:22px 0 6px; }
+    p, li { color:var(--muted); }
+    .summary { background:var(--subtle); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:18px 20px; margin:20px 0 28px; }
+    .summary strong { color:var(--text); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 10px 12px 0; }
+    .cta:hover { text-decoration:none; opacity:0.92; }
+    .cta-sec { display:inline-block; border:1px solid var(--border); color:var(--text); padding:12px 20px; border-radius:10px; font-weight:600; margin:12px 0; }
+    .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .faq-item h3 { margin-top:0; color:var(--text); }
+    footer { border-top:1px solid var(--border); padding:28px 24px; color:var(--muted); font-size:0.9rem; }
+    .foot { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="../index.html"><strong>ATHENA for macOS</strong></a>
+      <div>
+        <a href="../index.html">Home</a> &middot;
+        <a href="./compare-pdf-contracts-offline-mac.html">PDF Compare</a> &middot;
+        <a href="./compare-excel-xlsx-spreadsheets-offline-mac.html">Excel Compare</a> &middot;
+        <a href="./draftable-adobe-acrobat-offline-mac-alternative.html">Alternatives</a> &middot;
+        <a href="../support.html">Support</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>How to Compare Word (.docx) Contracts &amp; Margin Comments Offline on Mac</h1>
+
+    <div class="summary">
+      <strong>Quick Summary (TL;DR):</strong> Counterparties routinely turn Track Changes off, accept redlines silently, or convert your final Word draft into a clean PDF before signing. <strong>ATHENA: Digital Evidence Vault</strong> (~10 MB native Apple Silicon Mac app) compares <code>.docx</code> to <code>.docx</code> and <code>.docx</code> to <code>.pdf</code> 100% locally inside the Mac App Sandbox, extracts Word margin comments alongside body text, flags silent financial and liability flips deterministically, and requires zero cloud uploads or Microsoft Office subscriptions.
+    </div>
+
+    <a class="cta" href="https://apps.apple.com/app/id6830319936" rel="noopener noreferrer">Download ATHENA Free on Mac App Store</a>
+    <a class="cta-sec" href="./draftable-adobe-acrobat-offline-mac-alternative.html">Compare Mac Redline Tools</a>
+
+    <h2>Where Word's Built-In Compare Falls Short on macOS</h2>
+    <p>Lawyers, contract managers, and procurement leads using Macs often hit three practical gaps when relying solely on Microsoft Word:</p>
+    <ul>
+      <li><strong>Word-to-PDF signature checks:</strong> Your approved draft is a <code>.docx</code>, while the counterparty returns a "clean final" <code>.pdf</code> for DocuSign. Word cannot reliably compare a <code>.docx</code> against a scanned or flattened signature PDF without breaking layout.</li>
+      <li><strong>Formatting noise buries real risk:</strong> Word's built-in Compare Documents view often flags hundreds of harmless font, spacing, and numbering changes alongside the single sentence where <code>Net 30</code> became <code>Net 90</code> or <code>excluding</code> became <code>including</code>.</li>
+      <li><strong>No portable cryptographic audit trail:</strong> If a dispute arises months later, you need immutable proof of the exact baseline and revised files reviewed rather than a mutable redline file.</li>
+    </ul>
+
+    <h2>Offline Word (.docx) Verification Workflow on Apple Silicon</h2>
+    <ol>
+      <li>Install <a href="https://apps.apple.com/app/id6830319936">ATHENA: Digital Evidence Vault</a> from the Mac App Store (Apple Silicon, macOS 14+, permanent free two-file core, no sign-in).</li>
+      <li>Drop your approved baseline <code>.docx</code> and the returned <code>.docx</code> (or signature <code>.pdf</code>) into <strong>Work &gt; Compare</strong>.</li>
+      <li>ATHENA parses the OOXML document body and margin comments locally on-device without uploading a single byte or launching Microsoft Word.</li>
+      <li>Inspect every flagged change (monetary amounts, payment windows, liability wording, dates, VAT math, and IBAN syntax) anchored to verbatim excerpts.</li>
+      <li>Archive untouched originals in your local encrypted vault with SHA-256 digests and export a self-contained Ed25519-signed HTML audit dossier (Professional) when sharing results with partners or clients.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does ATHENA need Microsoft Word installed to read .docx files?</h3>
+      <p>No. ATHENA reads <code>.docx</code> body text and margin comments natively inside the Mac App Sandbox on Apple Silicon Macs without Microsoft Word installed.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I compare a Word (.docx) file directly against a PDF?</h3>
+      <p>Yes. Comparing your final approved Word agreement against the signature PDF sent back by the other party is one of the fastest ways to confirm no silent last-minute changes slipped in.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is ATHENA legal advice?</h3>
+      <p>No. ATHENA is a deterministic verification aid designed to highlight text, numeric, date, and syntax differences with verbatim citations for human review. Always rely on qualified legal counsel for legal decisions.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="foot">
+      <div>ATHENA: Digital Evidence Vault for macOS (Apple Silicon, macOS 14+)</div>
+      <div><a href="https://apps.apple.com/app/id6830319936">Mac App Store</a> &middot; <a href="../support.html">Support</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../TERMS.html">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>
