@@ -5,6 +5,7 @@
 ## Official Links
 - Mac App Store (174 countries incl. all 27 EU Member States): https://apps.apple.com/app/id6830319936
 - Product Homepage: https://kampatient.github.io/athena-support/
+- Press & Media Kit (Screenshots & Fact Sheet): https://kampatient.github.io/athena-support/press.html
 - Customer Support & FAQ: https://kampatient.github.io/athena-support/support.html
 - Privacy Policy: https://kampatient.github.io/athena-support/privacy.html
 - Terms of Service & EULA: https://kampatient.github.io/athena-support/TERMS.html
